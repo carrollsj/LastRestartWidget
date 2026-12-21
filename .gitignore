@@ -2,6 +2,14 @@
 build/
 DerivedData/
 
+# Secrets and signing
+.env
+.env.*
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+
 # Xcode user state
 *.xcuserdata
 xcuserdata/
