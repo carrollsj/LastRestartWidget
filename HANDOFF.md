@@ -18,3 +18,12 @@
 - Checks: `zsh build.sh` passed with Xcode selected; full unsigned Debug and Release iPhone builds passed, including the embedded widget; plist validation and `git diff --check` passed. The earlier CommandLineTools-only build lacked SwiftUIMacros and failed; full Xcode resolved that toolchain issue.
 - Deployment is unfinished: signed Release build is paused at macOS keychain approval for codesign. Sam must enter his Mac login password in that protected prompt. The connected iPhone has Developer Mode enabled, but was locked, preventing the developer disk image from mounting. Unlock the phone before continuing.
 - Next: finish signing using Sam's selected team for both targets, install `build/ios/Build/Products/Release-iphoneos/LastRestart.app` with devicectl, launch once, add Last Restart in the widget gallery and verify the displayed restart time on the physical phone. Widget placement and post-restart refresh remain unverified. Do not claim installation completed.
+
+
+## iPhone installation completed, Dec 23, 2026 (ChatGPT)
+
+- Branch: `codex/iphone-install`; implementation commit: the commit containing this entry. Machine: MacBook Pro Home.
+- Sam approved the keychain prompt and unlocked his iPhone. The signed Release build succeeded for host and widget.
+- `devicectl device install app` successfully installed `com.local.LastRestart` version 1.0 (build 1) on the connected iPhone 16 Pro. `devicectl device process launch` successfully launched it; the installed-app query confirmed its version.
+- Widget extension is embedded in the installed app. Physical Home Screen placement and displayed restart timestamp still need visual confirmation. iPhone Mirroring is locked behind Mac authentication; no automated placement was performed. Sam can add Last Restart through the iPhone Home Screen widget gallery.
+- No app source changes were needed. iOS CI and README improvements remain in PR #4. No merge claimed. Code signature/build checks and actual app installation/launch succeeded; post-restart widget refresh has not been tested.
