@@ -31,3 +31,17 @@ A minimal native Apple multiplatform SwiftUI + WidgetKit app that displays the e
 2. Select both the **LastRestart** and **LastRestartWidgetExtension** targets → **Signing & Capabilities** → choose your Apple ID under **Team** (and customize the bundle IDs if needed, keeping the widget ID prefixed by the app ID).
 3. Plug in your iPhone or iPad, pick it as the run destination, and press **Run (⌘R)**.
 4. Touch and hold your Home Screen or Lock Screen → **Edit → Add Widget** → search **Last Restart**.
+
+### Verify the iPhone build before signing
+
+With full Xcode and its iOS platform installed, build the app and embedded widget together:
+
+```zsh
+xcodebuild -project LastRestart.xcodeproj -scheme LastRestart -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO build
+```
+
+This check also runs in GitHub Actions. It does not verify signing, installation, widget placement, or refresh behavior on a physical iPhone.
+
+For device installation, sign in under Xcode Settings → Apple Accounts, select your team for both targets, and enable Developer Mode on the paired phone. macOS may ask permission for `codesign` to use the development key in your login keychain. Enter the Mac login password directly in that system prompt. Open the installed app once before adding its widget. WidgetKit controls refresh timing, so the displayed elapsed time can update later than the clock.
+
+Dec 23, 2026 (ChatGPT): Added the complete unsigned iPhone build check and signing setup notes.
