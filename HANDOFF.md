@@ -27,3 +27,12 @@
 - `devicectl device install app` successfully installed `com.local.LastRestart` version 1.0 (build 1) on the connected iPhone 16 Pro. `devicectl device process launch` successfully launched it; the installed-app query confirmed its version.
 - Widget extension is embedded in the installed app. Physical Home Screen placement and displayed restart timestamp still need visual confirmation. iPhone Mirroring is locked behind Mac authentication; no automated placement was performed. Sam can add Last Restart through the iPhone Home Screen widget gallery.
 - No app source changes were needed. iOS CI and README improvements remain in PR #4. No merge claimed. Code signature/build checks and actual app installation/launch succeeded; post-restart widget refresh has not been tested.
+
+
+## Simple app icon, Dec 23, 2026 (ChatGPT)
+
+- Branch: `codex/iphone-install`; implementation commit: the commit containing this entry. Machine: MacBook Pro Home.
+- Added original geometric artwork: a thick white restart arrow on solid blue, no text or fine detail. Source renderer: `tools/render-app-icon.swift`; generated assets: `LastRestartApp/Assets.xcassets/AppIcon.appiconset`. No SF Symbols artwork is used in the app icon.
+- Connected the asset catalog to the host target and selected AppIcon. Includes opaque 1024px iOS artwork and standard Mac sizes for Xcode builds. Existing manual Mac build script does not compile the catalog; this session targets the iPhone installation.
+- Set host and widget bundle versions to 1.0.1 (build 2). Full signed Release iPhone build passed; compiled Info.plist includes AppIcon; source PNG verified 1024x1024 with no alpha. Successfully installed the update on the connected iPhone 16 Pro. Artwork preview inspected at full size; physical Home Screen appearance and widget refresh still require user confirmation.
+- Update retains app identity `com.local.LastRestart`, so this is an in-place update. PR #4 includes icon, deployment documentation, and iPhone CI changes; no merge claimed.
