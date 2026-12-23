@@ -24,3 +24,6 @@ jobs:
       - name: Build host app and widget without installing
         run: |
           zsh build.sh
+      - name: Build iPhone app and embedded widget without signing
+        run: |
+          xcodebuild -project LastRestart.xcodeproj -scheme LastRestart -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO build

@@ -7,3 +7,14 @@
 - **Validation:** Inspect this pull request's Repository validation result. No physical-device or personal-data testing is claimed. Previous implementation notes below remain historical evidence.
 - **Next action:** Resolve any reported CI baseline failures; merge only after the relevant checks pass. Private-repository branch enforcement depends on GitHub plan support.
 - **Push status:** Committed to the task branch; PR/merge status establishes adoption into main.
+
+
+## iPhone deployment preparation, Dec 23, 2026 (ChatGPT)
+
+- Branch: `codex/iphone-install`; implementation commit: the commit containing this entry.
+- Machine: MacBook Pro Home. Read AI Hub and current dev-harness policy; cloned accepted main `6e0ad8c`. PR #1 remains open and was not merged.
+- Installed Xcode 27.3 from Apple's App Store. Sam accepted its license, installed components and signed in to his Apple Account. An Apple Development certificate was created. No app source changes were required for compilation.
+- Added a complete unsigned Release iPhone build to CI and documented build/signing setup. Account-specific signing team selection is deliberately supplied locally rather than committed into the public project.
+- Checks: `zsh build.sh` passed with Xcode selected; full unsigned Debug and Release iPhone builds passed, including the embedded widget; plist validation and `git diff --check` passed. The earlier CommandLineTools-only build lacked SwiftUIMacros and failed; full Xcode resolved that toolchain issue.
+- Deployment is unfinished: signed Release build is paused at macOS keychain approval for codesign. Sam must enter his Mac login password in that protected prompt. The connected iPhone has Developer Mode enabled, but was locked, preventing the developer disk image from mounting. Unlock the phone before continuing.
+- Next: finish signing using Sam's selected team for both targets, install `build/ios/Build/Products/Release-iphoneos/LastRestart.app` with devicectl, launch once, add Last Restart in the widget gallery and verify the displayed restart time on the physical phone. Widget placement and post-restart refresh remain unverified. Do not claim installation completed.
