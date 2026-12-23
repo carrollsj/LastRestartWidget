@@ -10,3 +10,10 @@ xcuserdata/
 
 # macOS
 .DS_Store
+
+# Local signing credentials and configuration
+.env
+.env.*
+*.p12
+*.p8
+*.mobileprovision

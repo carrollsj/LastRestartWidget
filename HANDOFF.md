@@ -36,3 +36,13 @@
 - Connected the asset catalog to the host target and selected AppIcon. Includes opaque 1024px iOS artwork and standard Mac sizes for Xcode builds. Existing manual Mac build script does not compile the catalog; this session targets the iPhone installation.
 - Set host and widget bundle versions to 1.0.1 (build 2). Full signed Release iPhone build passed; compiled Info.plist includes AppIcon; source PNG verified 1024x1024 with no alpha. Successfully installed the update on the connected iPhone 16 Pro. Artwork preview inspected at full size; physical Home Screen appearance and widget refresh still require user confirmation.
 - Update retains app identity `com.local.LastRestart`, so this is an in-place update. PR #4 includes icon, deployment documentation, and iPhone CI changes; no merge claimed.
+
+
+## Official release approval, Dec 23, 2026 (ChatGPT)
+
+- Sam approved the icon and asked to make this the official GitHub version and update Notion. He also authorized public sharing; the repository was verified already public.
+- Release version: 1.0.1 (build 2). Added VERSION, CHANGELOG.md and ROADMAP.md; aligned manual Mac bundle version metadata and ignored local signing files. Earlier SOP PR #1 remains separate; do not merge its older AGENTS.md or handoff over current policy.
+- Branch: `codex/iphone-install`; implementation commit: the commit containing this entry. Machine: MacBook Pro Home.
+- Validation: signed iPhone Release build, installation and launch succeeded in the preceding entry; latest release checks are reported by PR #4. Physical post-restart widget refresh remains untested.
+- Release process: merge PR #4 after its relevant validation passes, tag v1.0.1 on accepted main, publish source release notes and update Notion's status table with the merge commit. GitHub release state and Notion status establish completion of these final operations.
+- Public source code does not provide an installable App Store or TestFlight distribution for friends' iPhones. No signing key, provisioning profile or device-specific package is published.
